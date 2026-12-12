@@ -520,6 +520,36 @@ function getCurrentFont() {
   );
 }
 
+// 캔버스는 서체가 나중에 도착해도 저절로 다시 그려지지 않는다.
+// 글자를 그릴 서체를 받아 온 뒤 큐브와 썸네일을 다시 그린다(서체와 글자마다 한 번).
+// document.fonts.check()는 받기 전에도 true를 줄 때가 있어 쓰지 않는다.
+const requestedFonts = new Map();
+let fontRedrawQueued = false;
+
+function queueFontRedraw() {
+  if (fontRedrawQueued) return;
+  fontRedrawQueued = true;
+  requestAnimationFrame(() => {
+    fontRedrawQueued = false;
+    updateAllTextures();
+    updateFacePreviews();
+  });
+}
+
+function ensureFont(font, text) {
+  const key = `${font.id}|${text}`;
+  if (!requestedFonts.has(key)) {
+    const loading = document.fonts
+      .load(`${font.weight} 100px ${font.family}`, text)
+      .then((faces) => {
+        if (faces.length && font === getCurrentFont()) queueFontRedraw();
+      })
+      .catch(() => {});
+    requestedFonts.set(key, loading);
+  }
+  return requestedFonts.get(key);
+}
+
 function setCubeFont(fontId) {
   state.typography.currentFontId = fontId;
   updateAllTextures();
@@ -542,6 +572,7 @@ function updateFaceTexture(faceName, char) {
   ctx.fillRect(0, 0, SIZE, SIZE);
 
   const fontConfig = getCurrentFont();
+  if (char && char.trim()) ensureFont(fontConfig, char);
   ctx.fillStyle = state.color.text;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -2061,9 +2092,22 @@ function initFontSelector() {
 
 initFontSelector();
 
-document.fonts.ready.then(() => {
+// 첫 화면: 서체가 준비될 때까지 큐브와 썸네일을 숨겨 기본 서체가 먼저 보이지 않게 한다.
+// 서체를 못 받아도 3초 뒤에는 보여 준다.
+const firstPaintTargets = [canvas, ...Object.values(previewCanvases)];
+firstPaintTargets.forEach((el) => {
+  el.style.opacity = "0";
+});
+Promise.race([
+  ensureFont(getCurrentFont(), "PIECES"),
+  new Promise((resolve) => setTimeout(resolve, 3000)),
+]).then(() => {
   updateAllTextures();
   updateFacePreviews();
+  firstPaintTargets.forEach((el) => {
+    el.style.transition = "opacity 0.3s";
+    el.style.opacity = "";
+  });
 });
 
 /* ================================================================
