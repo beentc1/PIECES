@@ -1,0 +1,132 @@
+.type-panel-word.has-logo-loop {
+  position: relative;
+  margin: 0;
+  white-space: nowrap;
+}
+.logo-base {
+  display: block;
+  opacity: 0;
+}
+.logo-piece {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(
+    var(--cut-top) var(--cut-right) var(--cut-bottom) var(--cut-left)
+  );
+  transform-origin: var(--origin-x) var(--origin-y);
+  animation: logo-reassemble 4.8s cubic-bezier(0.83, 0, 0.17, 1) infinite both
+    paused;
+}
+.is-logo-playing .logo-piece {
+  animation-play-state: running;
+  will-change: transform;
+}
+@keyframes logo-reassemble {
+  0%,
+  16%,
+  88%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  24% {
+    transform: translate(
+        calc(var(--scatter-x) * -0.14),
+        calc(var(--scatter-y) * -0.14)
+      )
+      rotate(calc(var(--twist) * -0.12));
+  }
+  43% {
+    transform: translate(
+        calc(var(--scatter-x) * 1.08),
+        calc(var(--scatter-y) * 1.08)
+      )
+      rotate(calc(var(--twist) * 1.08));
+  }
+  51%,
+  57% {
+    transform: translate(var(--scatter-x), var(--scatter-y))
+      rotate(var(--twist));
+  }
+  77% {
+    transform: translate(
+        calc(var(--scatter-x) * -0.055),
+        calc(var(--scatter-y) * -0.055)
+      )
+      rotate(calc(var(--twist) * -0.055));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-base {
+    opacity: 1;
+  }
+  .logo-piece {
+    display: none;
+    animation: none;
+  }
+}
+.type-construction svg {
+  overflow: visible;
+}
+.type-construction path {
+  fill: none;
+  stroke: #171717;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+.type-handles {
+  stroke: #777;
+  stroke-width: 0.8;
+  fill: #fff;
+}
+.type-handles line,
+.type-handles circle,
+.type-handles rect {
+  vector-effect: non-scaling-stroke;
+}
+.type-handles .anchor {
+  fill: #171717;
+  stroke: #171717;
+}
+.type-handles .control {
+  fill: #fff;
+  stroke: #777;
+}
+.type-construction .coordinate {
+  font:
+    8.5px Geist,
+    sans-serif;
+  fill: #777;
+  stroke: none;
+}
+.type-handles .coordinate-link {
+  stroke: #aaa;
+  stroke-width: 0.4;
+}
+.keyword-loops { display: block; width: 100%; height: 100%; fill: var(--ink); }
+.keyword-loops text { font: 400 22px Geist, sans-serif; letter-spacing: -0.035em; }
+.keyword-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: keyword-orbit-a var(--orbit-duration) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: var(--orbit-delay);
+}
+.keyword-orbit.orbit-1 { animation-name: keyword-orbit-b; }
+.keyword-orbit.orbit-2 { animation-name: keyword-orbit-c; }
+@keyframes keyword-orbit-a {
+  0%, 100% { transform: translate(0,0) rotate(-2deg); }
+  25% { transform: translate(24px,-36px) rotate(3deg); }
+  50% { transform: translate(16px,32px) rotate(-1deg); }
+  75% { transform: translate(-14px,18px) rotate(-4deg); }
+}
+@keyframes keyword-orbit-b {
+  0%, 100% { transform: translate(0,0) rotate(2deg); }
+  25% { transform: translate(-20px,38px) rotate(-3deg); }
+  50% { transform: translate(22px,16px) rotate(4deg); }
+  75% { transform: translate(8px,-32px) rotate(0deg); }
+}
+@keyframes keyword-orbit-c {
+  0%, 100% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(18px,25px) rotate(-4deg); }
+  50% { transform: translate(-16px,-34px) rotate(2deg); }
+  75% { transform: translate(-22px,22px) rotate(4deg); }
+}

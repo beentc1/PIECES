@@ -254,6 +254,7 @@ const state = {
    ================================================================ */
 
 const canvas = document.getElementById("view");
+const prototypePanel = document.getElementById("prototype");
 const stage = document.querySelector(".viewport");
 const autoRotateToggle = document.getElementById("autoRotate");
 const fontSelect = document.getElementById("fontSelect");
@@ -377,6 +378,7 @@ function applyRendererSize(w, h) {
 function resize() {
   const w = stage.clientWidth;
   const h = stage.clientHeight;
+  if (!w || !h) return;
   applyRendererSize(w, h);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -1108,6 +1110,7 @@ stage.addEventListener(
 );
 
 window.addEventListener("keydown", (event) => {
+  if (prototypePanel.hidden || event.target.closest(".tabs")) return;
   const focusedInput = document.activeElement?.matches("input, textarea, select");
   if (focusedInput) return;
 
@@ -2120,6 +2123,8 @@ rotateRig();
 updateHistoryButtons();
 
 function animate() {
+  requestAnimationFrame(animate);
+  if (prototypePanel.hidden) return;
   if (!state.interaction.dragging && autoRotateToggle.checked) {
     state.view.targetYaw += AUTO_ROTATE_SPEED;
   }
@@ -2128,7 +2133,6 @@ function animate() {
   rotateRig();
 
   composer.render();
-  requestAnimationFrame(animate);
 }
 
 animate();

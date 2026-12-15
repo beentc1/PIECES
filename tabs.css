@@ -1,0 +1,85 @@
+body {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.tabs button {
+  height: 100%;
+  padding: 0 4px;
+  font-size: 14px;
+  letter-spacing: -.03em;
+  border: 0;
+  border-radius: 0;
+}
+.tabs button[aria-selected="true"] {
+  color: white;
+  box-shadow: inset 0 -2px white;
+}
+#prototype[hidden], #study[hidden] { display: none; }
+#prototype { height: 100%; min-height: 0; }
+@media (max-width: 860px) {
+  #prototype { overflow-y: auto; }
+  #prototype > * { flex-shrink: 0; }
+}
+#study {
+  --ink: #171717;
+  --gap: clamp(8px, .56vw, 12px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  gap: var(--gap);
+  padding: var(--gap);
+  overflow-y: auto;
+  background: white;
+  color: var(--ink);
+  user-select: none;
+}
+.pair, .triptych {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.triptych { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair > *, .triptych > *, .type-panel, .type-construction, .finale {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--gap);
+  background: #f5f5f5;
+}
+.motif, .keywords, .motion-panel { aspect-ratio: 1.84; }
+.motif, .type-panel, .type-construction { display: grid; place-items: center; }
+#motifCube { position: absolute; inset: 0; margin: auto; height: 68%; width: auto; aspect-ratio: 1; }
+.type-panel, .type-construction, .finale { aspect-ratio: 3.2; }
+.type-panel-word { font: 700 10vw/.95 Unbounded, sans-serif; letter-spacing: -.035em; }
+#typeCurves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.type-pagination { position: absolute; bottom: 4%; left: 0; right: 0; justify-content: center; display: flex; gap: 8px; }
+.type-pagination span { width: 5px; height: 5px; border-radius: 50%; background: #ccc; }
+.type-pagination [aria-current="true"] { background: var(--ink); }
+.generation canvas, .triptych > * { width: 100%; height: auto; aspect-ratio: 1; }
+.motion-panel canvas, .triptych canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.motion-panel, .generation canvas { background: #080808; }
+.finale { background: #f7f7f7; }
+@media (max-width: 700px) {
+  .pair, .triptych { grid-template-columns: minmax(0, 1fr); }
+  .motif, .keywords, .motion-panel, .type-construction { aspect-ratio: 1.25; }
+  .type-panel { aspect-ratio: 1.8; }
+  .type-panel-word { font-size: 16vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keyword-orbit { animation: none; }
+}

@@ -43,6 +43,9 @@
     <!-- 03. 스타일시트 연결 -->
     <link rel="stylesheet" href="style.css" />
 
+    <link rel="stylesheet" href="study/art.css" />
+    <link rel="stylesheet" href="tabs.css" />
+    <script src="tabs.js" defer></script>
     <!-- 04. 모듈 임포트맵 -->
     <script type="importmap">
       {
@@ -61,7 +64,11 @@
 
   <body>
     <!-- 05. 앱 전체 레이아웃 -->
-    <main class="app">
+    <nav class="tabs" role="tablist" aria-label="PIECES">
+      <button role="tab" id="prototype-tab" aria-controls="prototype" aria-selected="true">Prototype</button>
+      <button role="tab" id="study-tab" aria-controls="study" aria-selected="false" tabindex="-1">Motion Study</button>
+    </nav>
+    <main class="app" id="prototype" role="tabpanel" aria-labelledby="prototype-tab">
       <!-- ------------------------------------------------------------ -->
       <!-- 05-1. 좌측 제어 사이드바 (입력, 회전, 색상)                     -->
       <!-- ------------------------------------------------------------ -->
@@ -361,6 +368,88 @@
         </section>
       </aside>
     </main>
+
+    <section id="study" role="tabpanel" aria-labelledby="study-tab" tabindex="0" hidden>
+      <div class="pair">
+        <div class="motif"><canvas id="motifCube" width="640" height="640" role="img"
+                aria-label="27개 조각이 층별로 회전하고 다시 맞물리는 큐브"></canvas></div>
+        <div class="keywords"><svg class="keyword-loops" viewBox="0 0 600 540" role="img" aria-label="Structure, Order, Relation, Balance, Clarity, Restraint, Refine 키워드의 반복 애니메이션">
+                <defs>
+                  <filter id="keywordLoopLens" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="600" height="540" color-interpolation-filters="sRGB">
+                    <feImage href="data:image/png;base64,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" x="0" y="0" width="600" height="540" preserveAspectRatio="none" result="lensMap" />
+                    <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="-200" xChannelSelector="R" yChannelSelector="G" />
+                  </filter>
+                </defs>
+                <g filter="url(#keywordLoopLens)">
+                  <g transform="translate(46 90)"><g class="keyword-orbit orbit-0" style="--orbit-duration:16.0s;--orbit-delay:0.0s">
+                    <circle cx="0" cy="-6" r="3" /><text x="14" y="0">Structure</text>
+                  </g></g>
+                  <g transform="translate(244 105)"><g class="keyword-orbit orbit-1" style="--orbit-duration:16.8s;--orbit-delay:-2.3s">
+                    <circle cx="0" cy="-6" r="3" /><text x="14" y="0">Order</text>
+                  </g></g>
+                  <g transform="translate(408 120)"><g class="keyword-orbit orbit-2" style="--orbit-duration:17.6s;--orbit-delay:-4.6s">
+                    <circle cx="0" cy="-6" r="3" /><text x="14" y="0">Relation</text>
+                  </g></g>
+                  <g transform="translate(150 258)"><g class="keyword-orbit orbit-0" style="--orbit-duration:18.4s;--orbit-delay:-6.9s">
+                    <circle cx="0" cy="-6" r="3" /><text x="14" y="0">Balance</text>
+                  </g></g>
+                  <g transform="translate(365 247)"><g class="keyword-orbit orbit-1" style="--orbit-duration:19.2s;--orbit-delay:-9.2s">
+                    <circle cx="0" cy="-6" r="3" /><text x="14" y="0">Clarity</text>
+                  </g></g>
+                  <g transform="translate(150 425)"><g class="keyword-orbit orbit-0" style="--orbit-duration:21.6s;--orbit-delay:-16.1s">
+                    <circle cx="0" cy="-6" r="3" /><text x="14" y="0">Restraint</text>
+                  </g></g>
+                  <g transform="translate(365 420)"><g class="keyword-orbit orbit-2" style="--orbit-duration:22.4s;--orbit-delay:-18.4s">
+                    <circle cx="0" cy="-6" r="3" /><text x="14" y="0">Refine</text>
+                  </g></g>
+                </g>
+              </svg></div>
+      </div>
+      <div class="type-panel"><div class="type-panel-word">PIECES</div></div>
+      <div class="type-construction">
+        <svg id="typeCurves" viewBox="0 0 600 500" role="img" aria-label="PIECES 글자의 베지어 곡선"></svg>
+      </div>
+      <div class="pair generation">
+        <canvas
+                width="768"
+                height="768"
+                data-process="turn"
+                role="img"
+                aria-label="오른쪽 면을 한 번 돌려 앞면의 세 조각이 다른 면의 조각으로 바뀌는 과정"
+              ></canvas>
+        <canvas
+                width="768"
+                height="768"
+                data-process="graphic"
+                role="img"
+                aria-label="실제 큐브 회전을 반복해 얻은 앞면 그래픽의 변화"
+              ></canvas>
+      </div>
+      <div class="pair">
+        <div class="motion-panel"><canvas
+                id="netMotion"
+                role="img"
+                aria-label="PIECES 큐브가 11가지 전개도로 번갈아 펼쳐졌다 다시 접히는 애니메이션"
+              ></canvas></div>
+        <div class="motion-panel"><canvas
+                id="piecesMotion"
+                role="img"
+                aria-label="27개 조각이 층별로 분리되고 평면 배열과 나선으로 이동한 뒤 큐브로 재조립되는 애니메이션"
+              ></canvas></div>
+      </div>
+      <div class="triptych">
+        <div><canvas width="900" height="900" data-art="0"></canvas></div>
+        <div><canvas width="900" height="900" data-art="1"></canvas></div>
+        <div><canvas width="900" height="900" data-art="2"></canvas></div>
+      </div>
+      <div class="motion-panel finale"><canvas
+            id="choreographyMotion"
+            data-palette="inverse"
+            role="img"
+            aria-label="정육면체가 층을 회전하고 27개 조각으로 흩어진 뒤 서로 다른 문양과 각도의 아홉 큐브가 회전하고 수렴한 뒤 조각이 층별로 결합하여 하나의 큐브로 완성되는 모션"
+          ></canvas></div>
+    </section>
+
 
     <!-- 06. 화면 중앙 녹화 진행 모달 -->
     <div id="recordModal" class="record-modal-backdrop" hidden>
