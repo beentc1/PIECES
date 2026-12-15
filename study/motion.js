@@ -154,7 +154,7 @@ function setup(canvas) {
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
     const a = w / h,
-      half =
+      baseHalf =
         canvas.id === "choreographyMotion"
           ? a < MOTION_CONFIG.portraitRatio
             ? 3.85
@@ -162,6 +162,8 @@ function setup(canvas) {
           : a < MOTION_CONFIG.portraitRatio
             ? 3.7
             : 3;
+    // 세로로 긴 패널에서도 큐브가 화면 폭 안에 들어오도록 시야를 넓힌다.
+    const half = baseHalf / Math.min(1, a);
     camera.left = -half * a;
     camera.right = half * a;
     camera.top = half;

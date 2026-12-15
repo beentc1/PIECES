@@ -56,10 +56,11 @@ body {
   border-radius: var(--gap);
   background: #f5f5f5;
 }
-.motif, .keywords, .motion-panel { aspect-ratio: 1.84; }
+.motif, .keywords { aspect-ratio: 1; }
+.pair > .motion-panel { grid-column: 1 / -1; }
 .motif, .type-panel, .type-construction { display: grid; place-items: center; }
 #motifCube { position: absolute; inset: 0; margin: auto; height: 68%; width: auto; aspect-ratio: 1; }
-.type-panel, .type-construction, .finale { aspect-ratio: 3.2; }
+.type-panel, .type-construction, .motion-panel { height: 70vh; }
 .type-panel-word { font: 700 10vw/.95 Unbounded, sans-serif; letter-spacing: -.035em; }
 #typeCurves { position: absolute; inset: 0; width: 100%; height: 100%; }
 .type-pagination { position: absolute; bottom: 4%; left: 0; right: 0; justify-content: center; display: flex; gap: 8px; }
@@ -76,8 +77,6 @@ body {
 .finale { background: #f7f7f7; }
 @media (max-width: 700px) {
   .pair, .triptych { grid-template-columns: minmax(0, 1fr); }
-  .motif, .keywords, .motion-panel, .type-construction { aspect-ratio: 1.25; }
-  .type-panel { aspect-ratio: 1.8; }
   .type-panel-word { font-size: 16vw; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -210,9 +210,9 @@ body {
 /* Section title — 작지만 명확하게, 모든 텍스트가 흰색이 아니도록 */
 .panel__title {
   margin: 0 0 10px;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--text-3);
 }
@@ -229,53 +229,43 @@ body {
 /* ================================================================
    05-1. 글자 입력 패널
    ================================================================ */
-.font-select {
-  height: 24px;
-  background: transparent;
-  color: var(--text-2);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  font-family: inherit;
-  font-size: 0.62rem;
-  font-weight: 500;
+.sidebar {
+  color-scheme: dark;
+  font: 12px/1.5 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --text-3: #6e6e6e;
+}
+.sidebar :is(select, input, button:not(.color-chip)) {
+  min-width: 0;
+  height: 32px;
   padding: 0 6px;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  font: inherit;
+  color: #e8e8e8;
+  background: #1b1b1b;
+  border: 0;
+  border-radius: 7px;
 }
-
-.font-select:hover,
-.font-select:focus {
-  border-color: var(--border-mid);
-  color: var(--text);
+.sidebar :is(select, button):enabled:hover { background: #242424; }
+.sidebar :is(select, input, button):focus-visible {
+  outline: 1px solid #f2f2f2;
+  outline-offset: 1px;
 }
-
-.unified-input {
-  margin-bottom: 10px;
+.sidebar button:disabled {
+  color: #5a5a5a;
+  background: #171717;
+  opacity: 1;
+  cursor: not-allowed;
 }
-
-/* Primary control — 통합 단어 입력 */
-.unified-input input {
+.font-select { max-width: 68%; cursor: pointer; }
+.unified-input { margin-bottom: 10px; }
+.sidebar .unified-input input {
   width: 100%;
-  padding: 10px 12px;
-  font-size: 1.15rem;
-  font-weight: 800;
+  height: 40px;
   text-align: center;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  color: var(--text);
-  letter-spacing: 0.12em;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .12em;
 }
 
-.unified-input input:focus {
-  outline: none;
-  border-color: var(--border-mid);
-  background: #1d1d1d;
-}
-
-/* Secondary editing — 6면 개별 입력 (더 약하게) */
 .input-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -283,32 +273,12 @@ body {
 }
 
 .input-grid label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 0.58rem;
-  color: var(--text-3);
-  letter-spacing: 0.04em;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: #aaa;
 }
-
-.input-grid input {
-  width: 100%;
-  aspect-ratio: 1;
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  background: var(--surface);
-  color: var(--text-2);
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 700;
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.input-grid input:focus {
-  outline: none;
-  border-color: var(--border-mid);
-  color: var(--text);
-}
+.input-grid input { width: 100%; text-align: center; }
 
 /* ================================================================
    05-2. 색상 팔레트 (compact row 기반)
@@ -330,10 +300,11 @@ body {
 }
 
 .setting-row > span {
-  flex-shrink: 0;
   min-width: 48px;
-  font-size: 0.58rem;
-  color: var(--text-3);
+  color: #e8e8e8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: normal;
 }
 
 .palette {
@@ -409,63 +380,7 @@ button:disabled {
   margin-bottom: 10px;
 }
 
-/* Control buttons — 회전 버튼 */
-.turn-grid > button[data-turn] {
-  height: 28px;
-  font-size: 0.65rem;
-  font-weight: 500;
-  color: var(--text-2);
-  background: transparent;
-  border: 1px solid var(--border);
-  letter-spacing: 0.03em;
-}
-
-.turn-grid > button[data-turn]:hover:not(:disabled) {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border-mid);
-}
-
-/* Primary action — SHUFFLE */
-.turn-grid__shuffle {
-  grid-column: 1 / -1;
-  height: 36px;
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border-mid) !important;
-  font-weight: 700;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  border-radius: 3px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.turn-grid__shuffle:hover:not(:disabled) {
-  background: #222222;
-  border-color: rgba(255, 255, 255, 0.22) !important;
-  color: var(--text);
-}
-
-/* Secondary action — SOLVE */
-.turn-grid__solve {
-  grid-column: 1 / -1;
-  height: 32px;
-  background: transparent;
-  color: var(--text-2);
-  border: 1px solid var(--border) !important;
-  font-weight: 600;
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  border-radius: 3px;
-}
-
-.turn-grid__solve:hover:not(:disabled) {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border-mid) !important;
-}
-
-/* Utility — History / Reset (가장 약하게) */
+.turn-grid__shuffle, .turn-grid__solve { grid-column: 1 / -1; }
 .history-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -474,25 +389,8 @@ button:disabled {
   border-top: 1px solid var(--divider);
 }
 
-.btn--history {
-  height: 26px;
-  font-size: 0.6rem;
-  font-weight: 500;
-  background: transparent;
-  color: var(--text-3);
-  border: none;
-  border-radius: 3px;
-  letter-spacing: 0.03em;
-}
+/* 면 미리보기 */
 
-.btn--history:hover:not(:disabled) {
-  background: var(--surface);
-  color: var(--text-2);
-}
-
-/* ================================================================
-   06. 우측 — FACES 면 미리보기
-   ================================================================ */
 .face-preview-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -503,9 +401,9 @@ button:disabled {
 .face-card {
   margin: 0;
   padding: 3px;
-  background: transparent;
+  background: #1b1b1b;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 7px;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
   display: flex;
@@ -518,10 +416,8 @@ button:disabled {
   border-color: var(--border);
 }
 
-/* Active: 외곽선만, shadow 없음 */
 .face-card.active {
-  border-color: var(--border-mid);
-  background: rgba(255, 255, 255, 0.04);
+  background: #2c2c2c;
 }
 
 .face-card canvas {
@@ -556,40 +452,26 @@ button:disabled {
   gap: 10px;
 }
 
-/* 07-1. 모드 탭 (IMAGE vs VIDEO) */
-.export-mode-tabs {
+.export-mode-tabs, .card-group, .face-card-chips {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  background: var(--surface);
-  border-radius: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #1b1b1b;
   padding: 2px;
-  gap: 2px;
-  border: 1px solid var(--border);
+  gap: 3px;
+  border-radius: 8px;
 }
-
-.mode-tab {
-  height: 28px;
+.card-group--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.face-card-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sidebar button:is(.mode-tab, .card-option, .face-chip) {
+  height: 30px;
+  border-radius: 6px;
   background: transparent;
-  border: none;
-  color: var(--text-3);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  border-radius: 3px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  color: #888;
+  padding: 0 2px;
 }
-
-.mode-tab:hover:not(.is-active) {
-  color: var(--text-2);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-/* Active tab: background만, outline 없음 */
-.mode-tab.is-active {
-  background: var(--surface-2);
-  color: var(--text);
-  font-weight: 700;
+.sidebar button:is(.is-active, .is-selected):enabled {
+  background: #2c2c2c;
+  color: #f2f2f2;
 }
 
 /* 모드별 컨테이너 */
@@ -615,74 +497,12 @@ button:disabled {
 }
 
 .export-field__label {
-  font-size: 0.56rem;
+  color: #e8e8e8;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-3);
+  margin: 0 2px;
 }
 
-/* 07-3. 세그먼트 카드 그룹 — compact control */
-.card-group {
-  display: grid;
-  gap: 3px;
-}
-
-.card-group--2 {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.card-group--4 {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.card-option {
-  height: auto;
-  min-height: 28px;
-  padding: 5px 4px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-3);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 3px;
-  font-size: 0.62rem;
-  font-weight: 500;
-  transition:
-    background 0.12s ease,
-    border-color 0.12s ease,
-    color 0.12s ease;
-}
-
-.card-option:hover:not(:disabled) {
-  background: var(--surface-2);
-  border-color: var(--border-mid);
-  color: var(--text-2);
-}
-
-/* Active: background + text weight, outline 없음 */
-.card-option.is-active {
-  background: var(--surface-2);
-  border-color: var(--border-mid);
-  color: var(--text);
-  font-weight: 700;
-}
-
-.card-option--compact {
-  min-height: 26px;
-  font-size: 0.62rem;
-}
-
-.card-option__title {
-  font-size: 0.65rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-/* 07-4. 면 선택 칩 */
 .selector-header {
   display: flex;
   justify-content: space-between;
@@ -690,91 +510,16 @@ button:disabled {
   margin-bottom: 2px;
 }
 
-.btn--text-link {
-  height: auto;
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--text-3);
-  font-size: 0.58rem;
-  text-decoration: underline;
-  cursor: pointer;
-  border-radius: 0;
+.sidebar button.btn--text-link {
+  height: 24px;
+  font-size: 11px;
+  background: transparent;
+  color: #aaa;
 }
-
-.btn--text-link:hover {
-  color: var(--text-2);
-  background: none;
-  border: none;
-}
-
-.face-card-chips {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3px;
-  margin-top: 3px;
-}
-
-.face-chip {
-  height: 26px;
-  font-size: 0.6rem;
-  font-weight: 500;
-  background: var(--surface);
-  color: var(--text-3);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  cursor: pointer;
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-}
-
-.face-chip:hover {
-  background: var(--surface-2);
-  border-color: var(--border-mid);
-  color: var(--text-2);
-}
-
-/* Active chip: border-mid + text 밝게, shadow 없음 */
-.face-chip.is-selected {
-  background: var(--surface-2);
-  color: var(--text);
-  border-color: var(--border-mid);
-  font-weight: 700;
-}
-
-/* 07-5. 실행 버튼 (Primary action) */
-.export-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 2px;
-}
-
-.export-btn {
+.sidebar button.export-btn {
   width: 100%;
-  height: 36px;
-  font-weight: 700;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border-mid);
-  border-radius: 3px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.export-btn:hover:not(:disabled) {
-  background: #202020;
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
-.export-btn--record {
-  background: var(--surface-2);
-  border-color: var(--border-mid);
-}
-
-.export-btn--record:hover:not(:disabled) {
-  background: #202020;
-  border-color: rgba(255, 255, 255, 0.22);
+  padding: 0 2px;
+  font-size: 11px;
 }
 
 /* ================================================================
